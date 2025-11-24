@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowUp - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-arrow-up-right-circle-fill me-2"></i>FlowUp
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><span class="nav-link" id="userNameNav">Usuário</span></li>
+                    <li class="nav-item">
+                        <button class="btn btn-sm btn-outline-secondary me-2" id="themeToggle" onclick="toggleTheme()">
+                            <i class="bi bi-moon"></i>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-sm btn-outline-danger" onclick="handleLogout()">
+                            <i class="bi bi-box-arrow-right me-1"></i>Sair
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid py-4">
+        <div class="row">
+            <div class="col-md-2 d-none d-md-block">
+                <div class="list-group sticky-top" style="top: 80px;">
+                    <button type="button" class="list-group-item list-group-item-action active" onclick="switchTab('habitos')">
+                        <i class="bi bi-check-circle me-2"></i>Hábitos
+                    </button>
+                    <button type="button" class="list-group-item list-group-item-action" onclick="switchTab('financas')">
+                        <i class="bi bi-wallet2 me-2"></i>Finanças
+                    </button>
+                    <button type="button" class="list-group-item list-group-item-action" onclick="switchTab('projecao')">
+                        <i class="bi bi-calendar-check me-2"></i>Projeção
+                    </button>
+                    <button type="button" class="list-group-item list-group-item-action" onclick="switchTab('relatorios')">
+                        <i class="bi bi-graph-up me-2"></i>Relatórios
+                    </button>
+                    <button type="button" class="list-group-item list-group-item-action" onclick="switchTab('configuracoes')">
+                        <i class="bi bi-gear me-2"></i>Configurações
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-12 d-md-none mb-3">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li class="nav-item"><button class="nav-link active" onclick="switchTab('habitos')">Hábitos</button></li>
+                    <li class="nav-item"><button class="nav-link" onclick="switchTab('financas')">Finanças</button></li>
+                    <li class="nav-item"><button class="nav-link" onclick="switchTab('projecao')">Projeção</button></li>
+                    <li class="nav-item"><button class="nav-link" onclick="switchTab('relatorios')">Relatórios</button></li>
+                    <li class="nav-item"><button class="nav-link" onclick="switchTab('configuracoes')">Config</button></li>
+                </ul>
+            </div>
+
+            <div class="col-md-10">
+                <div class="tab-content" id="habitosTab">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3"><div class="card stat-card"><div class="card-body"><p class="card-text text-muted small">Total de Hábitos</p><h3 class="card-title fw-bold mb-0" id="totalHabitos">0</h3></div></div></div>
+                        <div class="col-md-3"><div class="card stat-card"><div class="card-body"><p class="card-text text-muted small">Ativos</p><h3 class="card-title fw-bold mb-0" id="habitosAtivos">0</h3></div></div></div>
+                        <div class="col-md-3"><div class="card stat-card"><div class="card-body"><p class="card-text text-muted small">Concluídos</p><h3 class="card-title fw-bold mb-0" id="habitosConcluidos">0</h3></div></div></div>
+                        <div class="col-md-3"><div class="card stat-card"><div class="card-body"><p class="card-text text-muted small">Progresso Médio</p><h3 class="card-title fw-bold mb-0" id="progressoMedio">0%</h3></div></div></div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Meus Hábitos</h5>
+                            <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addHabitoModal">
+                                <i class="bi bi-plus-circle me-1"></i>Novo Hábito
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="btn-group mb-3" role="group">
+                                <input type="radio" class="btn-check" name="filterHabito" value="todos" onchange="filterHabitos()" id="fTodos" checked>
+                                <label class="btn btn-outline-secondary btn-sm" for="fTodos">Todos</label>
+                                <input type="radio" class="btn-check" name="filterHabito" value="ativos" onchange="filterHabitos()" id="fAtivos">
+                                <label class="btn btn-outline-secondary btn-sm" for="fAtivos">Ativos</label>
+                                <input type="radio" class="btn-check" name="filterHabito" value="concluidos" onchange="filterHabitos()" id="fConcluidos">
+                                <label class="btn btn-outline-secondary btn-sm" for="fConcluidos">Concluídos</label>
+                            </div>
+                            <div id="habitosList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content d-none" id="financasTab">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3"><div class="card stat-card"><div class="card-body"><p class="card-text text-muted small">Saldo Total</p><h3 class="card-title fw-bold mb-0" id="saldoTotal">R$ 0</h3></div></div></div>
+                        <div class="col-md-3"><div class="card stat-card"><div class="card-body"><p class="card-text text-muted small">Despesas Mês</p><h3 class="card-title fw-bold text-danger mb-0" id="despesasMes">R$ 0</h3></div></div></div>
+                        <div class="col-md-3"><div class="card stat-card"><div class="card-body"><p class="card-text text-muted small">Economizado</p><h3 class="card-title fw-bold text-success mb-0" id="economizado">R$ 0</h3></div></div></div>
+                        <div class="col-md-3"><div class="card stat-card"><div class="card-body"><p class="card-text text-muted small">Salário Mensal</p><h3 class="card-title fw-bold mb-0" id="salarioMensal">R$ 0</h3></div></div></div>
+                    </div>
+
+                    <div class="alert alert-info mb-4" role="alert">
+                        <h5 class="alert-heading"><i class="bi bi-lightbulb me-2"></i>Dica do Dia</h5>
+                        <p class="mb-0" id="dicaDoDia">Carregando dica...</p>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-lg-4">
+                            <div class="card">
+                                <div class="card-header"><h6 class="mb-0">Informações Financeiras</h6></div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label">Salário Mensal (R$)</label>
+                                        <input type="number" class="form-control" id="salarioInput" step="0.01" placeholder="0.00" onchange="salvarSalario()">
+                                        <small class="text-muted">Valor fixo mensal de renda</small>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Despesas Fixas Mensais (R$)</label>
+                                        <input type="number" class="form-control" id="despesasFixasInput" step="0.01" placeholder="0.00" onchange="salvarDespesasFixas()">
+                                        <small class="text-muted">Aluguel, contas, etc</small>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Meta de Economia (R$)</label>
+                                        <input type="number" class="form-control" id="metaEconomiaInput" step="0.01" placeholder="0.00" onchange="salvarMetaEconomia()">
+                                        <small class="text-muted">Quanto deseja economizar</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-8">
+                            <div class="card">
+                                <div class="card-header"><h5 class="mb-0">Registrar Transação</h5></div>
+                                <div class="card-body">
+                                    <form onsubmit="addTransacao(event)">
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label">Data</label>
+                                                <input type="date" class="form-control" id="dataTransacao" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Descrição</label>
+                                                <input type="text" class="form-control" id="descricaoTransacao" placeholder="Ex: Supermercado" required>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label">Categoria</label>
+                                                <select class="form-select" id="categoriaTransacao" required>
+                                                    <option value="">Selecione</option>
+                                                    <option value="Alimentação">Alimentação</option>
+                                                    <option value="Transporte">Transporte</option>
+                                                    <option value="Saúde">Saúde</option>
+                                                    <option value="Lazer">Lazer</option>
+                                                    <option value="Educação">Educação</option>
+                                                    <option value="Moradia">Moradia</option>
+                                                    <option value="Outros">Outros</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label">Tipo</label>
+                                                <select class="form-select" id="tipoTransacao" required>
+                                                    <option value="gasto">Gasto</option>
+                                                    <option value="renda">Renda Extra</option>
+                                                    <option value="economia">Economia</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label">Valor (R$)</label>
+                                                <input type="number" class="form-control" id="valorTransacao" step="0.01" placeholder="0.00" required>
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="btn btn-success w-100 mt-3"><i class="bi bi-plus-circle me-1"></i>Adicionar</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header"><h5 class="mb-0">Distribuição de Gastos</h5></div>
+                                <div class="card-body text-center"><canvas id="graficoGastos" height="250"></canvas></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header"><h5 class="mb-0">Resumo Mensal</h5></div>
+                                <div class="card-body" id="resumoMensal"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mt-4">
+                        <div class="card-header"><h5 class="mb-0">Histórico de Transações</h5></div>
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light"><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Tipo</th><th>Valor</th><th>Ações</th></tr></thead>
+                                <tbody id="transacoesList"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content d-none" id="projecaoTab">
+                    <h4 class="mb-4">Projeção Financeira</h4>
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-3"><div class="card stat-card"><div class="card-body"><p class="card-text text-muted small">Próximo Mês</p><h5 class="card-title fw-bold mb-0" id="projecaoProxMes">R$ 0</h5></div></div></div>
+                        <div class="col-md-3"><div class="card stat-card"><div class="card-body"><p class="card-text text-muted small">Em 3 Meses</p><h5 class="card-title fw-bold mb-0" id="projecao3Meses">R$ 0</h5></div></div></div>
+                        <div class="col-md-3"><div class="card stat-card"><div class="card-body"><p class="card-text text-muted small">Em 6 Meses</p><h5 class="card-title fw-bold mb-0" id="projecao6Meses">R$ 0</h5></div></div></div>
+                        <div class="col-md-3"><div class="card stat-card"><div class="card-body"><p class="card-text text-muted small">Em 1 Ano</p><h5 class="card-title fw-bold mb-0" id="projecao1Ano">R$ 0</h5></div></div></div>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-header"><h5 class="mb-0">Gráfico de Projeção</h5></div>
+                        <div class="card-body"><canvas id="graficoProjecao" height="300"></canvas></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header"><h5 class="mb-0">Detalhamento da Projeção</h5></div>
+                        <div class="card-body" id="detalhamentoProjecao"></div>
+                    </div>
+                </div>
+
+                <div class="tab-content d-none" id="relatoriosTab">
+                    <div class="row g-4">
+                        <div class="col-lg-6"><div class="card"><div class="card-header"><h5 class="mb-0">Evolução Mensal</h5></div><div class="card-body"><canvas id="graficoEvolucao" height="250"></canvas></div></div></div>
+                        <div class="col-lg-6"><div class="card"><div class="card-header"><h5 class="mb-0">Comparação Mensal</h5></div><div class="card-body"><canvas id="graficoComparacao" height="250"></canvas></div></div></div>
+                    </div>
+                    <div class="row g-4 mt-4">
+                        <div class="col-md-6"><div class="card"><div class="card-header"><h5 class="mb-0">Resumo de Hábitos</h5></div><div class="card-body"><div id="resumoHabitos"></div></div></div></div>
+                        <div class="col-md-6"><div class="card"><div class="card-header"><h5 class="mb-0">Resumo Financeiro</h5></div><div class="card-body"><div id="resumoFinanceiro"></div></div></div></div>
+                    </div>
+                </div>
+
+                <div class="tab-content d-none" id="configuracoesTab">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header"><h5 class="mb-0">Perfil do Usuário</h5></div>
+                                <div class="card-body">
+                                    <div class="mb-3"><label class="form-label text-muted small">Nome</label><p class="fw-bold" id="configNome"></p></div>
+                                    <div class="mb-3"><label class="form-label text-muted small">Email</label><p class="fw-bold" id="configEmail"></p></div>
+                                    <div class="mb-3"><label class="form-label text-muted small">Perfil de Investidor</label><p class="fw-bold" id="configPerfil"></p></div>
+                                    <div class="mb-3"><label class="form-label text-muted small">Objetivos</label><p class="fw-bold" id="configObjetivos"></p></div>
+                                    <button class="btn btn-primary w-100" onclick="voltarAoWizard()"><i class="bi bi-pencil me-2"></i>Alterar Perfil</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-4">
+                                <div class="card-header"><h5 class="mb-0">Dados</h5></div>
+                                <div class="card-body">
+                                    <button class="btn btn-info w-100 mb-2" onclick="exportarDados()"><i class="bi bi-download me-2"></i>Exportar Dados (JSON)</button>
+                                    <button class="btn btn-warning w-100 mb-2" onclick="limparDados()"><i class="bi bi-trash me-2"></i>Limpar Todos os Dados</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="addHabitoModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Novo Hábito</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form onsubmit="addHabito(event)">
+                    <div class="modal-body">
+                        <div class="mb-3"><label class="form-label">Título</label><input type="text" class="form-control" id="tituloHabito" placeholder="Ex: Caminhar 30 min" required></div>
+                        <div class="mb-3"><label class="form-label">Categoria</label>
+                            <select class="form-select" id="categoriaHabito" required>
+                                <option value="">Selecione uma categoria</option>
+                                <option value="Saúde">Saúde</option>
+                                <option value="Pessoal">Pessoal</option>
+                                <option value="Trabalho">Trabalho</option>
+                                <option value="Finanças">Finanças</option>
+                            </select>
+                        </div>
+                        <div class="mb-3"><label class="form-label">Duração (dias)</label><input type="number" class="form-control" id="duracaoHabito" placeholder="30" min="1" required></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
